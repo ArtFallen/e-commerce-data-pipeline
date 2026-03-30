@@ -181,8 +181,7 @@ def plot_freight_value_weight_relationship(df: DataFrame):
     """
     # DONE: plot freight value weight relationship using seaborn scatterplot.
     # Your x-axis should be weight and, y-axis freight value.
-    _, axis = plt.subplots(1, 1)
-    axis= sns.scatterplot(df, x='product_weight_g', y='freight_value') 
+    sns.scatterplot(df, x='product_weight_g', y='freight_value') 
     plt.show()
 
 def plot_delivery_date_difference(df: DataFrame):
@@ -194,6 +193,7 @@ def plot_delivery_date_difference(df: DataFrame):
     sns.barplot(data=df, x="Delivery_Difference", y="State").set(
         title="Difference Between Delivery Estimate Date and Delivery Date"
     )
+    plt.show()
 
 
 def plot_order_amount_per_day_with_holidays(df: DataFrame):
@@ -211,3 +211,4 @@ def plot_order_amount_per_day_with_holidays(df: DataFrame):
     for i, row, in df.iterrows():
         if row['holiday']:
             axis.axvline(row['date'], color='blue', linestyle="--")
+    plt.show()

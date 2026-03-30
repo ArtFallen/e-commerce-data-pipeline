@@ -26,8 +26,11 @@ def get_public_holidays(public_holidays_url: str, year: str) -> DataFrame:
     # method from the requests library.
     try:
         response = requests.get(f'{public_holidays_url}/{year}/BR')
-    except:
-        raise SystemExit
+        response.raise_for_status()
+    except requests.exceptions.HTTPError as http_err:
+        print(f'HTTP error occurred: {http_err}')
+    except requests.exceptions.RequestException as req_err:
+        print(f'An error occurred during the request: {req_err}') 
     
     public_holidays = read_json(response.text)
     public_holidays.drop(columns=["types", "counties"], inplace=True)

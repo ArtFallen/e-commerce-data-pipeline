@@ -16,4 +16,4 @@ def load(data_frames: Dict[str, DataFrame], database: Engine):
     # table.
     # For the table name use the `data_frames` dict keys.
     for table, dataframe in data_frames.items():
-        dataframe.to_sql(table, database, index=False)
+        dataframe.to_sql(table, database, index=False, if_exists='replace')
